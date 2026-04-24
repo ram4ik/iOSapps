@@ -3,23 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Discover iOS Apps by Ram4ik</title>
+  <title>Ram4ik iOS Apps Collection</title>
   <style>
     :root {
-      --bg: #060b1a;
-      --bg-soft: #0f1834;
-      --text: #eff4ff;
-      --text-soft: #aeb9dc;
-      --accent: #72a4ff;
-      --accent-2: #64e2c1;
-      --border: #25305e;
-      --card-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+      --bg: #060c1f;
+      --bg-soft: #0f1a38;
+      --text: #edf4ff;
+      --text-soft: #a4b3db;
+      --accent: #79a8ff;
+      --border: #243269;
+      --card-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
@@ -31,293 +26,121 @@
         var(--bg);
       min-height: 100vh;
     }
-
-    .container {
-      width: min(1200px, 92%);
-      margin: 0 auto;
-      padding: 48px 0 60px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 4vw, 3.4rem);
-      letter-spacing: 0.2px;
-      line-height: 1.05;
-    }
-
-    .subtitle {
-      margin: 14px 0 24px;
-      color: var(--text-soft);
-      font-size: 1.08rem;
-      max-width: 780px;
-    }
-
+    .container { width: min(1260px, 92%); margin: 0 auto; padding: 48px 0 60px; }
     .hero {
       position: relative;
       overflow: hidden;
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 28px;
+      padding: 30px;
       margin-bottom: 26px;
       background: linear-gradient(125deg, rgba(114, 164, 255, 0.16), rgba(100, 226, 193, 0.08) 45%, rgba(255, 255, 255, 0.02));
       box-shadow: var(--card-shadow);
     }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 360px;
-      height: 360px;
-      right: -140px;
-      top: -170px;
-      background: radial-gradient(circle, rgba(114, 164, 255, 0.34), transparent 62%);
-      pointer-events: none;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0 16px;
-    }
-
-    .chip {
-      font-size: 0.82rem;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.06);
-      color: #e7f0ff;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
+    h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.06; }
+    .subtitle { margin: 12px 0 0; color: var(--text-soft); font-size: 1.08rem; max-width: 760px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 22px; margin-top: 24px; }
     .card {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent), var(--bg-soft);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
       box-shadow: var(--card-shadow);
       transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent);
-      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.45);
-    }
-
-    .preview-wrap {
-      position: relative;
-      height: 190px;
-      background: linear-gradient(145deg, #f2f6ff, #d8e1ff);
-    }
-
-    .preview {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      background: #fff;
-    }
-
-    .preview-overlay {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 14px;
-      background: linear-gradient(145deg, rgba(19, 34, 75, 0.88), rgba(12, 22, 56, 0.9));
-      color: #eff4ff;
-    }
-
-    .preview-overlay strong {
-      display: block;
-      font-size: 0.98rem;
-      margin-bottom: 6px;
-    }
-
-    .card.preview-failed .preview-overlay {
-      display: flex;
-    }
-
+    .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 22px 42px rgba(0, 0, 0, 0.45); }
+    .preview-wrap { position: relative; aspect-ratio: 16/9; min-height: 230px; background: linear-gradient(145deg, #f2f6ff, #d8e1ff); }
+    .preview-img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; transition: transform 0.4s ease; }
+    .card:hover .preview-img { transform: scale(1.03); }
     .rank {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      font-size: 0.75rem;
-      letter-spacing: 0.2px;
-      border-radius: 999px;
-      color: #052356;
+      position: absolute; top: 10px; left: 10px; z-index: 2;
+      font-size: 0.75rem; font-weight: 700; color: #052356;
       background: linear-gradient(135deg, #cbe5ff, #9bcbff);
-      padding: 5px 9px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      z-index: 2;
-      font-weight: 700;
+      border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.5); padding: 5px 9px;
     }
-
-    .content {
-      padding: 14px 14px 16px;
+    .preview-overlay {
+      position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-start;
+      padding: 12px; background: linear-gradient(to top, rgba(7, 13, 30, 0.75), rgba(7, 13, 30, 0.06) 48%);
+      pointer-events: none;
     }
-
-    .title {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      font-weight: 650;
-      line-height: 1.35;
+    .preview-overlay span {
+      font-size: 0.82rem; color: #f3f7ff; border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px; padding: 6px 10px; background: rgba(3, 9, 30, 0.48);
     }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.92rem;
-      color: var(--text);
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.03);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--accent);
-      background: rgba(122, 162, 255, 0.12);
-    }
-
-    .btn.primary {
-      border-color: #7cb3ff;
-      background: linear-gradient(135deg, rgba(114, 164, 255, 0.28), rgba(114, 164, 255, 0.12));
-    }
-
-    .meta {
-      display: flex;
-      gap: 8px;
-      margin: 0 0 10px;
-      flex-wrap: wrap;
-    }
-
+    .content { padding: 16px 16px 18px; }
+    .title { margin: 0 0 8px; font-size: 1.13rem; line-height: 1.35; }
+    .meta { display: flex; gap: 8px; margin: 0 0 9px; flex-wrap: wrap; }
     .tag {
-      font-size: 0.76rem;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #d7e0ff;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.76rem; color: #d7e0ff; padding: 4px 8px;
+      border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.04);
     }
-
-    footer {
-      margin-top: 30px;
-      color: var(--text-soft);
-      font-size: 0.9rem;
+    .description { margin: 0 0 14px; color: var(--text-soft); font-size: 0.96rem; line-height: 1.45; min-height: 2.8em; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); border-radius: 11px; padding: 9px 12px; font-size: 0.93rem;
+      color: var(--text); text-decoration: none; background: rgba(255, 255, 255, 0.03);
     }
+    .btn.primary { border-color: #7cb3ff; background: linear-gradient(135deg, rgba(114, 164, 255, 0.28), rgba(114, 164, 255, 0.12)); }
+    footer { margin-top: 30px; color: var(--text-soft); font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <main class="container">
     <section class="hero" aria-label="App hub introduction">
-      <h1>Find the perfect app for your next goal</h1>
-      <p class="subtitle">Explore productivity, creativity, security, and lifestyle tools in one place. Every card includes a live preview and direct access to the full landing page.</p>
-      <div class="chips">
-        <span class="chip">21 iOS Apps</span>
-        <span class="chip">Live Previews</span>
-        <span class="chip">Fast Compare</span>
-        <span class="chip">One-click Open</span>
-      </div>
-      <div class="hero-actions">
-        <a class="btn primary" href="#grid">Browse All Apps</a>
-        <a class="btn" href="https://ram4ik.github.io/PlanistryPage/" target="_blank" rel="noopener noreferrer">Try Featured App</a>
-      </div>
+      <h1>Explore all Ram4ik apps in one visual catalog</h1>
+      <p class="subtitle">Big cards with screenshots, app title, page name, and quick descriptions to help users choose what to try first.</p>
     </section>
     <section id="grid" class="grid" aria-label="App landing pages"></section>
-    <footer>Tip: Some websites block embedded previews. If you see fallback preview text, use "Open Page" for the full experience.</footer>
+    <footer>Each card includes a screenshot preview and direct link to open the landing page.</footer>
   </main>
 
   <script>
     const pages = [
-      { name: "Real Life Stories AI", url: "https://ram4ik.github.io/RealLifeStoriesAIPage/", tag: "Lifestyle" },
-      { name: "Aegis Secure", url: "https://ram4ik.github.io/AegisSecurePage/", tag: "Security" },
-      { name: "Task Vibe Pilot", url: "https://ram4ik.github.io/TaskVibePilotPage/", tag: "Productivity" },
-      { name: "Morse Dot Messenger", url: "https://ram4ik.github.io/MorseDotMessengerPage/", tag: "Communication" },
-      { name: "My Speedometer Pilot", url: "https://ram4ik.github.io/MySpeedometerPilotPage/", tag: "Utility" },
-      { name: "Screenshot Zen", url: "https://ram4ik.github.io/ScreenshotZenPage/", tag: "Content Tools" },
-      { name: "Smart Expence Tracker", url: "https://ram4ik.github.io/SmartExpenceTrackerPage/", tag: "Finance" },
-      { name: "Wander Wise", url: "https://ram4ik.github.io/WanderWisePage/", tag: "Travel" },
-      { name: "Karaoke Vive Pro", url: "https://ram4ik.github.io/KaraokeViveProPage/", tag: "Entertainment" },
-      { name: "EST Buddy 2", url: "https://ram4ik.github.io/ESTBuddy2Page/", tag: "Education" },
-      { name: "Smart QR Code Analyzer", url: "https://ram4ik.github.io/SmartQRCodeAnalyzerPage/", tag: "Utility" },
-      { name: "Fityazeo", url: "https://ram4ik.github.io/FityazeoPage/", tag: "Health" },
-      { name: "Planistry", url: "https://ram4ik.github.io/PlanistryPage/", tag: "Productivity" },
-      { name: "Vibe Voice Journal", url: "https://ram4ik.github.io/VibeVoiceJournalPage/", tag: "Mindfulness" },
-      { name: "Di Ela Mathema", url: "https://ram4ik.github.io/DiElaMathemaPage/", tag: "Education" },
-      { name: "Secure Cube", url: "https://ram4ik.github.io/SecureCubePage/", tag: "Security" },
-      { name: "Recepto Vibe", url: "https://ram4ik.github.io/ReceptoVibePage/", tag: "Food" },
-      { name: "Smart Notetaker", url: "https://ram4ik.github.io/SmartNotetakerPage/", tag: "Productivity" },
-      { name: "SketchPad AI", url: "https://ram4ik.github.io/SketchPadAIPage/", tag: "Creativity" },
-      { name: "Feels Alive", url: "https://ram4ik.github.io/FeelsAlivePage/", tag: "Wellness" },
-      { name: "Vibe Habit Pulse", url: "https://ram4ik.github.io/VibeHabitPulsePage/", tag: "Habits" }
+      { appTitle: "Real Life Stories AI", pageTitle: "RealLifeStoriesAIPage", url: "https://ram4ik.github.io/RealLifeStoriesAIPage/", tag: "Lifestyle", description: "Generate and read meaningful AI-powered story experiences inspired by real moments.", image: "assets/screenshots/reallifestoriesai.png" },
+      { appTitle: "Aegis Secure", pageTitle: "AegisSecurePage", url: "https://ram4ik.github.io/AegisSecurePage/", tag: "Security", description: "Protect personal data with secure tools designed for modern everyday privacy.", image: "assets/screenshots/aegissecure.png" },
+      { appTitle: "Task Vibe Pilot", pageTitle: "TaskVibePilotPage", url: "https://ram4ik.github.io/TaskVibePilotPage/", tag: "Productivity", description: "Plan and execute tasks faster with focused workflows and cleaner priorities.", image: "assets/screenshots/taskvibepilot.png" },
+      { appTitle: "Morse Dot Messenger", pageTitle: "MorseDotMessengerPage", url: "https://ram4ik.github.io/MorseDotMessengerPage/", tag: "Communication", description: "A unique messenger concept blending playful communication with classic Morse style.", image: "assets/screenshots/morsedotmessenger.png" },
+      { appTitle: "My Speedometer Pilot", pageTitle: "MySpeedometerPilotPage", url: "https://ram4ik.github.io/MySpeedometerPilotPage/", tag: "Utility", description: "Track speed and movement data with a polished dashboard-style interface.", image: "assets/screenshots/myspeedometerpilot.png" },
+      { appTitle: "Screenshot Zen", pageTitle: "ScreenshotZenPage", url: "https://ram4ik.github.io/ScreenshotZenPage/", tag: "Content Tools", description: "Create cleaner, presentation-ready screenshots in seconds for social and product work.", image: "assets/screenshots/screenshotzen.png" },
+      { appTitle: "Smart Expence Tracker", pageTitle: "SmartExpenceTrackerPage", url: "https://ram4ik.github.io/SmartExpenceTrackerPage/", tag: "Finance", description: "Track spending habits and organize budgets with practical visual summaries.", image: "assets/screenshots/smartexpencetracker.png" },
+      { appTitle: "Wander Wise", pageTitle: "WanderWisePage", url: "https://ram4ik.github.io/WanderWisePage/", tag: "Travel", description: "Plan smarter trips and keep your key travel ideas and destinations together.", image: "assets/screenshots/wanderwise.png" },
+      { appTitle: "Karaoke Vive Pro", pageTitle: "KaraokeViveProPage", url: "https://ram4ik.github.io/KaraokeViveProPage/", tag: "Entertainment", description: "Bring karaoke sessions to life with a vibrant and energetic app experience.", image: "assets/screenshots/karaokevivepro.png" },
+      { appTitle: "EST Buddy 2", pageTitle: "ESTBuddy2Page", url: "https://ram4ik.github.io/ESTBuddy2Page/", tag: "Education", description: "Helpful companion app for learning and improving test-focused study routines.", image: "assets/screenshots/estbuddy2.png" },
+      { appTitle: "Smart QR Code Analyzer", pageTitle: "SmartQRCodeAnalyzerPage", url: "https://ram4ik.github.io/SmartQRCodeAnalyzerPage/", tag: "Utility", description: "Scan, analyze, and manage QR data quickly with a straightforward interface.", image: "assets/screenshots/smartqrcodeanalyzer.png" },
+      { appTitle: "Fityazeo", pageTitle: "FityazeoPage", url: "https://ram4ik.github.io/FityazeoPage/", tag: "Health", description: "Stay on top of your wellness goals with motivating progress and fitness tools.", image: "assets/screenshots/fityazeo.png" },
+      { appTitle: "Planistry", pageTitle: "PlanistryPage", url: "https://ram4ik.github.io/PlanistryPage/", tag: "Productivity", description: "Organize projects and plans with a balanced system for daily execution.", image: "assets/screenshots/planistry.png" },
+      { appTitle: "Vibe Voice Journal", pageTitle: "VibeVoiceJournalPage", url: "https://ram4ik.github.io/VibeVoiceJournalPage/", tag: "Mindfulness", description: "Capture thoughts and moods through voice journaling in a calm, reflective flow.", image: "assets/screenshots/vibevoicejournal.png" },
+      { appTitle: "Di Ela Mathema", pageTitle: "DiElaMathemaPage", url: "https://ram4ik.github.io/DiElaMathemaPage/", tag: "Education", description: "Math-focused learning experience designed to make practice clear and engaging.", image: "assets/screenshots/dielamathema.png" },
+      { appTitle: "Secure Cube", pageTitle: "SecureCubePage", url: "https://ram4ik.github.io/SecureCubePage/", tag: "Security", description: "A modern security app concept for stronger control over sensitive information.", image: "assets/screenshots/securecube.png" },
+      { appTitle: "Recepto Vibe", pageTitle: "ReceptoVibePage", url: "https://ram4ik.github.io/ReceptoVibePage/", tag: "Food", description: "Discover and manage recipe ideas with a stylish, flavor-first browsing experience.", image: "assets/screenshots/receptovibe.png" },
+      { appTitle: "Smart Notetaker", pageTitle: "SmartNotetakerPage", url: "https://ram4ik.github.io/SmartNotetakerPage/", tag: "Productivity", description: "Capture notes faster and keep ideas structured with smart organization tools.", image: "assets/screenshots/smartnotetaker.png" },
+      { appTitle: "SketchPad AI", pageTitle: "SketchPadAIPage", url: "https://ram4ik.github.io/SketchPadAIPage/", tag: "Creativity", description: "Create visual concepts and sketches with AI-enhanced creative workflows.", image: "assets/screenshots/sketchpadai.png" },
+      { appTitle: "Feels Alive", pageTitle: "FeelsAlivePage", url: "https://ram4ik.github.io/FeelsAlivePage/", tag: "Wellness", description: "A feel-good app experience focused on emotional energy and daily positivity.", image: "assets/screenshots/feelsalive.png" },
+      { appTitle: "Vibe Habit Pulse", pageTitle: "VibeHabitPulsePage", url: "https://ram4ik.github.io/VibeHabitPulsePage/", tag: "Habits", description: "Build strong habits with pulse-style tracking and consistent daily momentum.", image: "assets/screenshots/vibehabitpulse.png" }
     ];
-
     const grid = document.getElementById("grid");
-
-    pages.forEach((page) => {
+    pages.forEach((page, index) => {
       const card = document.createElement("article");
       card.className = "card";
-
       card.innerHTML = `
         <div class="preview-wrap">
           <span class="rank">Top #${index + 1}</span>
-          <iframe class="preview" src="${page.url}" title="Preview of ${page.name}" loading="lazy" referrerpolicy="no-referrer"></iframe>
-          <div class="preview-overlay">
-            <div>
-              <strong>${page.name}</strong>
-              Preview unavailable in embedded mode.
-            </div>
-          </div>
+          <img class="preview-img" src="${page.image}" alt="Preview of ${page.appTitle}" loading="lazy" />
+          <div class="preview-overlay"><span>${page.pageTitle}</span></div>
         </div>
         <div class="content">
-          <h2 class="title">${page.name}</h2>
+          <h2 class="title">${page.appTitle}</h2>
           <div class="meta">
             <span class="tag">${page.tag}</span>
             <span class="tag">iOS</span>
+            <span class="tag">${page.pageTitle}</span>
           </div>
+          <p class="description">${page.description}</p>
           <div class="actions">
             <a class="btn primary" href="${page.url}" target="_blank" rel="noopener noreferrer">Open Page</a>
-            <a class="btn" href="${page.url}" target="_blank" rel="noopener noreferrer">Learn More</a>
+            <a class="btn" href="${page.image}" target="_blank" rel="noopener noreferrer">View Preview</a>
           </div>
-        </div>
-      `;
-
-      const iframe = card.querySelector(".preview");
-      const showFallback = () => card.classList.add("preview-failed");
-      iframe.addEventListener("error", showFallback);
-      setTimeout(() => {
-        try {
-          const doc = iframe.contentDocument;
-          if (!doc || !doc.body) showFallback();
-        } catch (e) {
-          showFallback();
-        }
-      }, 3500);
-
+        </div>`;
       grid.appendChild(card);
     });
   </script>
